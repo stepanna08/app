@@ -12,50 +12,26 @@ const NauczycielModel = getMongooseModel(
 	}
 );
 
+
 export async function nauczycielLista() {
-	try {
-		const wynik = await NauczycielModel.find();
-		if (!wynik || wynik.length === 0) {
-			const error = new Error(`Nie znaleziono żadnych nauczycieli.`);
-			error.statusCode = 404;
-			throw error;
-		}
-
-		return wynik;
-	} catch (error) {
-		console.log('Błąd podczas pobierania:', error.message);
-		throw error;
+		const wynik = await NauczycielModel.find()
+		if (wynik == "" || !wynik){
+		throw console.error("brak nauczycieli");		
 	}
+	return wynik
+
 }
 
-export async function nauczycielPobierz(id) {
-	try {
-		const wynik = await NauczycielModel.findById(id);
-		if (!wynik) {
-			const error = new Error(`Nie znaleziono nauczyciela o ID ${id}.`);
-			error.statusCode = 404;
-			throw error;
-		}
+export async function nauczycielZnajdz(pole,wartosc){
+	
+	const wynik = await NauczycielModel.findOne({ [pole]: wartosc });
 
-		return wynik;
-	} catch (error) {
-		console.log('Błąd podczas wyszukiwania:', error.message);
-		throw error;
-	}
+	return wynik;
+	
 }
 
-export async function nauczycielZnajdz(pole, wartosc) {
-	try {
-		const wynik = await NauczycielModel.findOne({ [pole]: wartosc });
-		if (!wynik) {
-			const error = new Error(`Nie znaleziono nauczyciela. Pole:${pole}, wartość:${wartosc}.`);
-			error.statusCode = 404;
-			throw error;
-		}
+export async function nauczycielPobierz(id){
+	const wynik = await NauczycielModel.findById(id);
+	return wynik;
 
-		return wynik;
-	} catch (error) {
-		console.log('Błąd podczas wyszukiwania:', error.message);
-		throw error;
-	}
 }
